@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- Настройки подключения к PostgreSQL -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:1234/filemanager_db</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">postgres</property>
+
+        <!-- Диалект PostgreSQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- Стратегия создания схемы:
+             validate - проверить схему
+             update - обновить/создать
+             create - создать заново (удаляя данные)
+             create-drop - создать и удалить при остановке -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Показывать SQL в консоли -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Использовать пул соединений Hibernate -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- Регистрируем наш Entity класс -->
+        <mapping class="com.example.db.entity.UserEntity"/>
+    </session-factory>
+</hibernate-configuration>
